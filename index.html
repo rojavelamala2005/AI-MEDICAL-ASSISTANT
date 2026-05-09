@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Medical Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">+</div>
+        <div>
+          <p>Health AI</p>
+          <h1>Medical Assistant</h1>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <span>Patient</span>
+        <strong>General Checkup</strong>
+        <p>Demo assistant for symptom guidance and health awareness.</p>
+      </div>
+
+      <div class="notice">
+        This project does not replace a doctor. For severe symptoms, contact emergency medical services.
+      </div>
+    </section>
+
+    <section class="main-panel">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI powered health support</p>
+          <h2>Describe your symptoms</h2>
+        </div>
+        <span class="online-status">Assistant online</span>
+      </header>
+
+      <section class="stats-grid" aria-label="Health metrics">
+        <article>
+          <span>Heart Rate</span>
+          <strong id="heartRate">76 bpm</strong>
+        </article>
+        <article>
+          <span>Temperature</span>
+          <strong id="temperature">98.6 F</strong>
+        </article>
+        <article>
+          <span>Oxygen</span>
+          <strong id="oxygen">98%</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <form class="symptom-form" id="symptomForm">
+          <label for="patientName">Patient name</label>
+          <input id="patientName" type="text" placeholder="Enter patient name" required>
+
+          <label for="age">Age</label>
+          <input id="age" type="number" min="1" max="120" placeholder="Enter age" required>
+
+          <label for="symptoms">Symptoms</label>
+          <textarea id="symptoms" rows="7" placeholder="Example: fever, cough, headache, chest pain..." required></textarea>
+
+          <label for="duration">Duration</label>
+          <select id="duration">
+            <option>Less than 24 hours</option>
+            <option>1 to 3 days</option>
+            <option>More than 3 days</option>
+            <option>More than 1 week</option>
+          </select>
+
+          <button type="submit">Analyze Symptoms</button>
+        </form>
+
+        <section class="assistant-card">
+          <div class="assistant-header">
+            <div>
+              <p class="eyebrow">Assistant response</p>
+              <h3 id="riskTitle">Waiting for details</h3>
+            </div>
+            <span id="riskBadge" class="risk-badge neutral">Ready</span>
+          </div>
+
+          <div class="chat-window" id="chatWindow">
+            <div class="message bot">
+              Hello. Share the patient's symptoms and I will create a simple health guidance summary.
+            </div>
+          </div>
+
+          <div class="recommendations">
+            <h4>Suggested Next Steps</h4>
+            <ul id="nextSteps">
+              <li>Enter symptoms to receive guidance.</li>
+            </ul>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
